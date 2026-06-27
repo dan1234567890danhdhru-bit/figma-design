@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FieldWork - Field Documentation Made Smarter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #111111;
+            background-color: #ffffff;
+            line-height: 1.5;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 80px;
+            border-bottom: 1px solid #f0f0f0;
+            background: #fff;
+        }
+
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #111;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #111;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-login {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .btn-orange {
+            background-color: #ff5a3c;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-block;
+        }
+
+        .btn-orange:hover {
+            background-color: #e64d30;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 80px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 60px;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 560px;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #111;
+            letter-spacing: -1px;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 32px;
+            line-height: 1.6;
+            max-width: 440px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-link {
+            color: #111;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-link:hover {
+            color: #ff5a3c;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stats-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            width: 320px;
+        }
+
+        .stats-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stats-icon {
+            width: 44px;
+            height: 44px;
+            background: #ff5a3c;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .stats-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .stats-sub {
+            font-size: 12px;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        .chart-area {
+            height: 70px;
+            position: relative;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .chart-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff5a3c 0%, #ff8a65 40%, #ffcbb8 70%, #ffe0d6 100%);
+        }
+
+        .chart-curve {
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            right: 0;
+            height: 60px;
+        }
+
+        .chart-curve::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-top: 2px solid #ff5a3c;
+            border-radius: 50% 50% 0 0;
+            opacity: 0.3;
+        }
+
+        .online-track {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot-1 { background: #ff5a3c; }
+        .dot-2 { background: #ff8a65; }
+        .dot-3 { background: #ffcbb8; }
+        .dot-4 { background: #ddd; }
+        .dot-5 { background: #ddd; }
+
+        /* ========== PARTNERS BAR ========== */
+        .partners {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 56px;
+            padding: 28px 80px;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .partner {
+            font-size: 13px;
+            font-weight: 700;
+            color: #bbb;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* ========== SOLUTIONS SECTION ========== */
+        .solutions {
+            padding: 80px 80px;
+            text-align: center;
+            background: #fafafa;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .section-subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 50px;
+        }
+
+        .cards-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #fff;
+            padding: 40px 32px;
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+            flex: 1;
+            max-width: 360px;
+            text-align: left;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .icon-orange { background: #fff0eb; }
+        .icon-green  { background: #e8f5e9; }
+        .icon-red    { background: #ffebee; }
+
+        .card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.6;
+        }
+
+        /* ========== HOW IT WORKS ========== */
+        .how-it-works {
+            padding: 80px 80px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .steps-row {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .step {
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .step-badge {
+            width: 48px;
+            height: 48px;
+            background: #ff5a3c;
+            color: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .step p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.6;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta {
+            background: #111;
+            color: #fff;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .cta-desc {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .cta-note {
+            color: #666;
+            font-size: 12px;
+            margin-top: 16px;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 60px 80px 0;
+            background: #fff;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        .footer-brand {
+            max-width: 220px;
+        }
+
+        .footer-brand .logo {
+            font-size: 18px;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 16px;
+            text-transform: capitalize;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: #888;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: #111;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #f0f0f0;
+            color: #bbb;
+            font-size: 12px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .navbar { padding: 16px 24px; }
+            .nav-links { display: none; }
+            .hero { flex-direction: column; padding: 40px 24px; }
+            .hero-text h1 { font-size: 36px; }
+            .partners { flex-wrap: wrap; gap: 24px; padding: 20px 24px; }
+            .cards-row { flex-direction: column; align-items: center; }
+            .steps-row { flex-direction: column; align-items: center; gap: 40px; }
+            .solutions, .how-it-works { padding: 60px 24px; }
+            .footer-grid { flex-direction: column; gap: 32px; }
+            .footer { padding: 40px 24px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-logo">FieldWork</div>
+        <ul class="nav-links">
+            <li><a href="#">Solutions</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Resources</a></li>
+            <li><a href="#">Pricing</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#" class="nav-login">Log in</a>
+            <a href="#" class="btn-orange">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Field Documentation Made Smarter With Digital Precision.</h1>
+            <p>We aim to revolutionize how construction and architecture work is documented, tracked, and delivered through innovative technology.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-orange">Get started</a>
+                <a href="#" class="btn-link">Explore Features →</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="stats-card">
+                <div class="stats-header">
+                    <div class="stats-icon">📊</div>
+                    <div>
+                        <div class="stats-title">+45,780</div>
+                        <div class="stats-sub">Reports Generated</div>
+                    </div>
+                </div>
+                <div class="chart-area">
+                    <div class="chart-curve"></div>
+                    <div class="chart-line"></div>
+                </div>
+                <div class="online-track">
+                    <span>Online Tracking Pro</span>
+                    <div class="dots">
+                        <div class="dot dot-1"></div>
+                        <div class="dot dot-2"></div>
+                        <div class="dot dot-3"></div>
+                        <div class="dot dot-4"></div>
+                        <div class="dot dot-5"></div>
+                    </div>
+                    <span>34,245</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="partners">
+        <span class="partner">TURNER</span>
+        <span class="partner">BECHTEL</span>
+        <span class="partner">SKANSKA</span>
+        <span class="partner">KIEWIT</span>
+        <span class="partner">AECOM</span>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section class="solutions">
+        <h2 class="section-title">Our Solutions</h2>
+        <p class="section-subtitle">Unlocking Field Documentation Potential Through Comprehensive Digital Tools</p>
+        <div class="cards-row">
+            <div class="card">
+                <div class="card-icon icon-orange">📈</div>
+                <h3>Real-Time Reporting</h3>
+                <p>Capture and document field conditions instantly with synchronized cloud-based reporting that keeps all stakeholders informed.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon icon-green">✅</div>
+                <h3>Quality Assurance</h3>
+                <p>Maintain precise documentation standards with automated quality checks and comprehensive audit trails for every project phase.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon icon-red">⏱</div>
+                <h3>Time Efficiency</h3>
+                <p>Reduce documentation time by 60% with intelligent automation that transforms field notes into professional deliverables.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Three simple steps to transform your field documentation</p>
+        <div class="steps-row">
+            <div class="step">
+                <div class="step-badge">01</div>
+                <h3>Capture</h3>
+                <p>Document site conditions with photos, voice notes, and annotations directly from your mobile device.</p>
+            </div>
+            <div class="step">
+                <div class="step-badge">02</div>
+                <h3>Organize</h3>
+                <p>Let FieldWork automatically categorize and structure your documentation by project, date, and location.</p>
+            </div>
+            <div class="step">
+                <div class="step-badge">03</div>
+                <h3>Deliver</h3>
+                <p>Generate professional PDF reports instantly and share them with clients and stakeholders.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Ready to transform your documentation workflow?</h2>
+        <p class="cta-desc">Join thousands of professionals who trust FieldWork for their project<br>documentation needs.</p>
+        <a href="#" class="btn-orange">Start Your Free Trial</a>
+        <p class="cta-note">No credit card required • 14-day free trial • Cancel anytime</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="logo">FieldWork</span>
+                <p>Professional field documentation for modern construction teams.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Updates</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 FieldWork. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
